@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>ASTRA PRO AI V4</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--line:#263650;--muted:#9aabc3;--white:#f3f6fc;--cyan:#42d6cf;--green:#26c281;--red:#ff687d;--gold:#f4c45e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d32,#080e19 70%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{padding:20px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.logo{font-size:22px;font-weight:900}.logo span{color:var(--cyan)}.tag{font-size:12px;color:var(--gold);border:1px solid #66532a;border-radius:20px;padding:6px 10px}
+main{max-width:720px;margin:auto;padding:15px;display:grid;gap:14px}.card{background:#121d30;border:1px solid var(--line);border-radius:18px;padding:16px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:13px}.price{font-size:28px;font-weight:850;direction:ltr;text-align:right}.symbol{font-size:20px;font-weight:800;margin-top:4px}.status{font-size:12px;color:var(--gold)}.status.ok{color:var(--green)}.status.bad{color:var(--red)}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.tab{background:#0d1727;border:1px solid var(--line);color:var(--white);padding:12px;border-radius:10px}.tab.active{background:#16434b;border-color:var(--cyan);color:var(--cyan)}.chart{height:120px;background:#102537;border-radius:12px;margin-top:14px;overflow:hidden}.chart svg{width:100%;height:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0d1727;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:18px;margin-top:5px}label{font-size:13px;color:var(--muted)}select,input{width:100%;margin-top:7px;padding:12px;background:#0d1727;color:white;border:1px solid var(--line);border-radius:10px;font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800}.primary{width:100%;margin-top:13px;background:var(--cyan);color:#07131c;font-size:16px}.switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;background:#0d1727;border:1px solid var(--line);padding:12px;border-radius:12px}.switchrow input{width:24px;height:24px;margin:0;accent-color:var(--green)}.result{text-align:center;margin-top:12px}.notice{background:#292619;border-right:3px solid var(--gold);border-radius:8px;padding:11px;color:#f2dfad;font-size:12px;line-height:1.8}.history{display:grid;gap:8px}.item{display:flex;justify-content:space-between;gap:8px;background:#0d1727;border-radius:10px;padding:10px;font-size:12px}.green{color:var(--green)}.red{color:var(--red)}footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 22px}
+</style></head>
+<body>
+<header><div class="logo">ASTRA <span>PRO AI</span></div><div class="tag">V4 · محاكاة تجريبية فقط</div></header>
+<main>
+<section class="card">
+ <div class="row"><div><div class="muted">الأصل المالي</div><div class="symbol" id="symbol">₿ BTC / USDT</div></div><div id="connection" class="status">جارٍ الاتصال...</div></div>
+ <div class="tabs"><button id="btcTab" class="tab active" onclick="chooseAsset('BTC')">₿ Bitcoin</button><button id="goldTab" class="tab" onclick="chooseAsset('GOLD')">🥇 الذهب XAU/USD</button></div>
+ <div class="row" style="margin-top:14px"><div><div class="muted" id="priceLabel">سعر مباشر من Binance</div><div class="price" id="price">—</div></div><div class="muted" id="updated">لم يتم التحديث</div></div>
+ <div class="chart"><svg id="chart" viewBox="0 0 600 120" preserveAspectRatio="none"><text x="300" y="65" fill="#9aabc3" text-anchor="middle">تحميل البيانات...</text></svg></div>
+ <div class="muted" id="sourceNote" style="margin-top:8px">بيانات BTC/USDT من Binance؛ قد تختلف عن سعر Olymptrade.</div>
+</section>
+<section class="card">
+ <div class="row"><b>مؤشرات التحليل</b><span class="muted" id="assetCode">BTC/USDT</span></div>
+ <div class="grid" style="margin-top:12px">
+  <div class="stat"><div class="muted">RSI (14)</div><b id="rsi">—</b></div><div class="stat"><div class="muted">MACD</div><b id="macd">—</b></div>
+  <div class="stat"><div class="muted">EMA 9</div><b id="ema9">—</b></div><div class="stat"><div class="muted">EMA 21</div><b id="ema21">—</b></div>
+ </div>
+ <div class="grid" style="margin-top:12px">
+  <div><label for="interval">فاصل الشموع</label><select id="interval"><option value="1m">دقيقة</option><option value="5m">5 دقائق</option><option value="15m">15 دقيقة</option></select></div>
+  <div><label for="stake">مبلغ الصفقة الافتراضي ($)</label><input id="stake" type="number" min="1" max="1000" value="10"></div>
+ </div>
+ <button class="primary" onclick="loadMarket()">تحديث البيانات وتحليلها</button>
+ <div class="stat result" id="result"><div class="muted">بانتظار البيانات</div><b>لا توجد إشارة بعد</b></div>
+</section>
+<section class="card">
+ <div class="row"><b>محاكاة التداول الآلي</b><span class="status">أموال افتراضية</span></div>
+ <div class="grid" style="margin-top:12px">
+  <div class="stat"><div class="muted">الرصيد الافتراضي</div><b id="balance">$1,000.00</b></div>
+  <div class="stat"><div class="muted">الصفقات المغلقة</div><b id="trades">0</b></div>
+  <div class="stat"><div class="muted">الربح / الخسارة</div><b id="pnl">$0.00</b></div>
+  <div class="stat"><div class="muted">نسبة الفوز</div><b id="winrate">—</b></div>
+ </div>
+ <div class="switchrow"><div><b>تشغيل المحاكاة الآلية</b><div class="muted">تفتح صفقات افتراضية فقط عند ظهور إشارة</div></div><input id="auto" type="checkbox" onchange="toggleAuto()"></div>
+ <div class="muted" id="autoStatus" style="margin-top:10px">متوقفة. لا يوجد اتصال بحساب Olymptrade.</div>
+ <div class="notice" style="margin-top:12px">المحاكاة لا ترسل أوامر إلى Olymptrade ولا تستخدم أموالاً حقيقية. يتم حساب نتيجة الصفقة الافتراضية بعد انتهاء مدة الشمعة المختارة، باستخدام سعر BTC من Binance. الذهب للعرض فقط في هذه النسخة.</div>
+</section>
+<section class="card"><div class="row"><b>سجل المحاكاة</b><button onclick="clearHistory()" style="background:transparent;color:var(--muted);border:1px solid var(--line);padding:7px 10px">مسح السجل</button></div><div id="history" class="history" style="margin-top:12px"><div class="muted">لا توجد صفقات بعد.</div></div></section>
+<div class="notice">تنبيه مهم: نتائج المحاكاة لا تثبت أن الاستراتيجية مربحة على Olymptrade. تختلف الأسعار والتنفيذ والعمولات ومعدل العائد. لا تنتقل إلى الأموال الحقيقية اعتماداً على اختبار قصير.</div>
+<footer>ASTRA PRO AI V4 · تداول افتراضي فقط · يتطلب الإنترنت</footer>
+</main>
+<script>
+let asset='BTC',candles=[],signal='WAIT',timer=null,position=null;
+let sim={balance:1000,closed:0,wins:0,losses:0,pnl:0,history:[]};
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function save(){try{localStorage.setItem('astraV4sim',JSON.stringify(sim))}catch(e){}}
+function loadSaved(){try{let x=JSON.parse(localStorage.getItem('astraV4sim'));if(x&&typeof x.balance==='number')sim=x}catch(e){}renderSim()}
+function ema(v,p){let k=2/(p+1),x=v[0];for(let i=1;i<v.length;i++)x=v[i]*k+x*(1-k);return x}
+function rsi(v,p=14){let g=0,l=0;for(let i=v.length-p;i<v.length;i++){let d=v[i]-v[i-1];if(d>0)g+=d;else l-=d}let a=g/p,b=l/p;return b===0?100:100-100/(1+a/b)}
+function macd(v){return ema(v,12)-ema(v,26)}
+function draw(v){let lo=Math.min(...v),hi=Math.max(...v),r=hi-lo||1,p=v.map((x,i)=>`${i*600/(v.length-1)},${108-(x-lo)/r*96}`).join(' ');$('chart').innerHTML=`<polyline points="${p}" fill="none" stroke="#42d6cf" stroke-width="3"/>`}
+function analyze(v){let rv=rsi(v),m=macd(v),e9=ema(v,9),e21=ema(v,21);$('rsi').textContent=rv.toFixed(1);$('macd').textContent=fmt(m);$('ema9').textContent=fmt(e9);$('ema21').textContent=fmt(e21);signal='WAIT';let title='انتظار — لا توجد إشارة واضحة',detail='المؤشرات غير متوافقة بما يكفي';if(e9>e21&&m>0&&rv>50&&rv<70){signal='CALL';title='ميل صاعد محتمل';detail='EMA9 أعلى EMA21 وMACD موجب وRSI بين 50 و70'}else if(e9<e21&&m<0&&rv<50&&rv>30){signal='PUT';title='ميل هابط محتمل';detail='EMA9 أسفل EMA21 وMACD سالب وRSI بين 30 و50'}$('result').innerHTML=`<div class="muted">قواعد تحليل فني — ليست ضماناً</div><b>${title}</b><div class="muted" style="margin-top:7px">${detail}</div>`}
+async function loadMarket(){let c=$('connection');c.textContent='جارٍ جلب البيانات...';try{if(asset==='GOLD'){c.textContent='الذهب للعرض فقط في V4';c.className='status';$('result').innerHTML='<b>محاكاة الذهب غير مفعلة</b><div class="muted">نحتاج بيانات شموع تاريخية موثوقة للذهب أولاً.</div>';return}let iv=$('interval').value,res=await fetch(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${iv}&limit=100`);if(!res.ok)throw Error('تعذر جلب بيانات Binance');let rows=await res.json();candles=rows.map(x=>({close:Number(x[4]),closeTime:Number(x[6])}));let vals=candles.map(x=>x.close);if(vals.length<30)throw Error('بيانات غير كافية');$('price').textContent='$'+fmt(vals.at(-1));$('updated').textContent='آخر تحديث '+new Date().toLocaleTimeString('ar-IQ');draw(vals.slice(-50));analyze(vals);c.textContent='متصل · Binance';c.className='status ok';if(position)checkPosition(vals.at(-1));if($('auto').checked)maybeOpen(vals.at(-1));}catch(e){c.textContent='تعذر الاتصال';c.className='status bad';$('result').innerHTML=`<b>لم يتم تحميل البيانات</b><div class="muted">${e.message}</div>`}}
+function chooseAsset(a){asset=a;$('btcTab').classList.toggle('active',a==='BTC');$('goldTab').classList.toggle('active',a==='GOLD');$('symbol').textContent=a==='BTC'?'₿ BTC / USDT':'🥇 GOLD / XAU/USD';$('assetCode').textContent=a==='BTC'?'BTC/USDT':'XAU/USD';$('priceLabel').textContent=a==='BTC'?'سعر BTC من Binance':'الذهب XAU/USD';$('price').textContent='—';if(a==='GOLD'){$('connection').textContent='عرض فقط';$('result').innerHTML='<b>الذهب غير مفعل في المحاكاة الآلية</b><div class="muted">لا تتوفر هنا شموع تاريخية مؤكدة لحساب نتائج تجريبية موثوقة.</div>'}else loadMarket()}
+function toggleAuto(){if($('auto').checked){if(asset!=='BTC'){$('auto').checked=false;$('autoStatus').textContent='اختر Bitcoin لتشغيل المحاكاة الآلية.';return}$('autoStatus').textContent='المحاكاة تعمل على BTC فقط — أموال افتراضية.';loadMarket();timer=setInterval(loadMarket,10000)}else{clearInterval(timer);timer=null;$('autoStatus').textContent='المحاكاة متوقفة. لا يوجد اتصال بحساب Olymptrade.'}}
+function maybeOpen(price){if(position||signal==='WAIT')return;let amount=Number($('stake').value);if(!Number.isFinite(amount)||amount<=0||amount>sim.balance){$('autoStatus').textContent='قيمة الصفقة غير صالحة أو أكبر من الرصيد الافتراضي.';return}let ms={'1m':60000,'5m':300000,'15m':900000}[$('interval').value];position={side:signal,entry:price,amount,opened:Date.now(),expires:Date.now()+ms};$('autoStatus').textContent=`صفقة افتراضية ${signal} مفتوحة عند ${fmt(price)}. تنتظر انتهاء المدة.`;renderSim()}
+function checkPosition(price){if(!position||Date.now()<position.expires)return;let win=position.side==='CALL'?price>position.entry:price<position.entry;let payout=win?position.amount*0.8:-position.amount;sim.balance+=payout;sim.pnl+=payout;sim.closed++;if(win)sim.wins++;else sim.losses++;sim.history.unshift({side:position.side,entry:position.entry,exit:price,pnl:payout,time:new Date().toLocaleString('ar-IQ')});sim.history=sim.history.slice(0,30);position=null;save();renderSim();$('autoStatus').textContent=`انتهت الصفقة الافتراضية: ${win?'ربح افتراضي':'خسارة افتراضية'} ${fmt(Math.abs(payout))} دولار.`}
+function renderSim(){$('balance').textContent='$'+fmt(sim.balance);$('trades').textContent=sim.closed;$('pnl').textContent=(sim.pnl<0?'-$':'$')+fmt(Math.abs(sim.pnl));$('pnl').className=sim.pnl>=0?'green':'red';$('winrate').textContent=sim.closed?((sim.wins/sim.closed)*100).toFixed(1)+'%':'—';let h=$('history');h.innerHTML='';if(!sim.history.length){h.innerHTML='<div class="muted">لا توجد صفقات مغلقة بعد.</div>';return}sim.history.forEach(x=>{let d=document.createElement('div');d.className='item';let a=document.createElement('span'),b=document.createElement('span');a.textContent=`${x.side} · دخول ${fmt(x.entry)} · خروج ${fmt(x.exit)} · ${x.time}`;b.textContent=(x.pnl>=0?'+':'-')+'$'+fmt(Math.abs(x.pnl));b.className=x.pnl>=0?'green':'red';d.append(a,b);h.append(d)})}
+function clearHistory(){if(!confirm('مسح سجل المحاكاة وإعادة الرصيد الافتراضي إلى 1000 دولار؟'))return;sim={balance:1000,closed:0,wins:0,losses:0,pnl:0,history:[]};position=null;save();renderSim()}
+loadSaved();loadMarket();
+</script></body></html>
